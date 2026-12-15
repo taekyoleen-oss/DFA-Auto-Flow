@@ -76,7 +76,7 @@ if (!supabaseUrl || !supabaseKey) {
   process.exit(1);
 }
 
-const supabase = createClient(supabaseUrl, supabaseKey);
+const supabase = createClient(supabaseUrl, supabaseKey, { db: { schema: "flow" } });
 
 const APP_SECTION = "DFA";
 const CATEGORY = "XOL";

@@ -53,7 +53,7 @@ if (!supabaseUrl || !supabaseKey) {
   process.exit(1);
 }
 
-const supabase = createClient(supabaseUrl, supabaseKey);
+const supabase = createClient(supabaseUrl, supabaseKey, { db: { schema: "flow" } });
 
 const mlaPath = resolve(projectRoot, "samples", "DFA Model.mla");
 if (!existsSync(mlaPath)) {

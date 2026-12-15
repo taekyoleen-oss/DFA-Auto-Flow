@@ -17,8 +17,8 @@ if (!configured) {
 }
 
 /** URL/Anon Key가 설정된 경우에만 생성됨. 미설정 시 null이라 Supabase 기능은 비활성화됩니다. */
-export const supabase: SupabaseClient | null = configured
-  ? createClient(supabaseUrl, supabaseAnonKey)
+export const supabase: SupabaseClient<any, any, "flow"> | null = configured
+  ? createClient(supabaseUrl, supabaseAnonKey, { db: { schema: "flow" } })
   : null;
 
 export function isSupabaseConfigured(): boolean {

@@ -50,7 +50,7 @@ if (!supabaseUrl || !supabaseKey) {
   process.exit(1);
 }
 
-const supabase = createClient(supabaseUrl, supabaseKey);
+const supabase = createClient(supabaseUrl, supabaseKey, { db: { schema: "flow" } });
 
 const samplesPath = resolve(projectRoot, "public", "samples-list.json");
 if (!existsSync(samplesPath)) {
